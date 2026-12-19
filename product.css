@@ -1,0 +1,186 @@
+/* 
+   product.css - Product Details page
+    */
+
+.breadcrumb {
+  margin: 25px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.breadcrumb a {
+  color: var(--primary);
+}
+
+/* Main product box */
+.product-detail {
+  display: flex;
+  gap: 45px;
+  background-color: var(--white);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.detail-gallery {
+  flex: 1;
+}
+
+.main-img {
+  width: 100%;
+  height: 420px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: var(--radius);
+}
+
+.detail-info {
+  flex: 1;
+}
+
+.category-tag {
+  color: var(--primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.detail-info h1 {
+  color: var(--secondary);
+  font-size: 2.1rem;
+  margin: 5px 0;
+}
+
+.rating {
+  color: #f5a623;
+  margin-bottom: 10px;
+}
+
+.rating span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--primary-dark);
+  margin-bottom: 15px;
+}
+
+/* Details table */
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+}
+
+.spec-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #f0e6df;
+}
+
+.spec-table td:first-child {
+  font-weight: 600;
+  color: var(--secondary);
+  width: 40%;
+}
+
+/* Quantity box */
+.qty-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 15px 0 20px;
+}
+
+.qty {
+  display: flex;
+  border: 2px solid #eadfd7;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.qty button {
+  width: 40px;
+  height: 38px;
+  border: none;
+  background-color: #f6efe9;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.qty button:hover {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.qty input {
+  width: 50px;
+  text-align: center;
+  border: none;
+  font-size: 1rem;
+  outline: none;
+}
+
+/* Buttons */
+.detail-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Care tips */
+.care-tips {
+  margin-top: 30px;
+  background-color: var(--white);
+  border-radius: 20px;
+  padding: 25px 30px;
+  box-shadow: var(--shadow);
+}
+
+.care-tips h2 {
+  color: var(--secondary);
+  margin-bottom: 10px;
+}
+
+.care-tips ul {
+  padding-left: 20px;
+}
+
+.care-tips li {
+  margin-bottom: 6px;
+}
+
+/* Popup message after Add to Cart */
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: var(--secondary);
+  color: var(--white);
+  padding: 14px 22px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s;
+  z-index: 200;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+  .product-detail {
+    flex-direction: column;
+  }
+
+  .main-img {
+    height: 280px;
+  }
+}

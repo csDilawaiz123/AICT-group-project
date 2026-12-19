@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories | PawHaven</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/categories.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar container">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="logo">
+        <span class="logo-text">Paw<span>Haven</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="categories.html" class="active">Categories</a></li>
+        <li><a href="product.html">Product Details</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Pet Categories</h1>
+        <p>Browse our cats and dogs. Click "View Details" to learn more.</p>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- FILTER BUTTONS -->
+      <div class="filter-buttons">
+        <button class="btn" onclick="showCategory('all', this)">All Pets</button>
+        <button class="btn btn-outline" onclick="showCategory('cats', this)">Cats</button>
+        <button class="btn btn-outline" onclick="showCategory('dogs', this)">Dogs</button>
+      </div>
+
+      <!-- ================= CATS ================= -->
+      <section class="category-block" id="cats">
+        <div class="category-header">
+          <img src="images/cat.jfif" alt="Cats">
+          <div>
+            <h2>Cats</h2>
+            <p>Calm and loving companions for every home, from fluffy Persians to talkative Siamese kittens.</p>
+          </div>
+        </div>
+
+        <div class="product-grid">
+          <div class="product-card">
+            <span class="badge">Best Seller</span>
+            <img src="images/persian.jfif" alt="Persian Kitten">
+            <div class="product-body">
+              <h3>Persian Kitten</h3>
+              <p class="desc">Fluffy, calm and affectionate. Loves a quiet home.</p>
+              <div class="product-footer">
+                <span class="price">Rs. 45,000</span>
+                <a href="product.html?id=1" class="btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img src="images/siamese.jfif" alt="Siamese Kitten">
+            <div class="product-body">
+              <h3>Siamese Kitten</h3>
+              <p class="desc">Talkative, social and very attached to its owners.</p>
+              <div class="product-footer">
+                <span class="price">Rs. 40,000</span>
+                <a href="product.html?id=2" class="btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <span class="badge">Budget Pick</span>
+            <img src="images/tabby.jfif" alt="Orange Tabby Kitten">
+            <div class="product-body">
+              <h3>Orange Tabby Kitten</h3>
+              <p class="desc">Playful, friendly and easy to care for.</p>
+              <div class="product-footer">
+                <span class="price">Rs. 18,000</span>
+                <a href="product.html?id=3" class="btn">View Details</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <span class="badge">New</span>
+            <img src="images/ragdoll.jfif" alt="Ragdoll Kitten">
+            <div class="product-body">
+              <h3>Ragdoll Kitten</h3>
+              <p class="desc">Gentle and relaxed. Loves to be held and cuddled.</p>
+              <div class="product-footer">
+                <span class="price">Rs. 55,000</span>
+                <a href="product.html?id=7" class="btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img src="images/british.jfif" alt="British Shorthair Kitten">
+            <div class="product-body">
+              <h3>British Shorthair Kitten</h3>
+              <p class="desc">Calm, round-faced and easy-going. Great for apartments.</p>
+              <div class="product-footer">
+                <span class="price">Rs. 50,000</span>
+                <a href="product.html?id=8" class="btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <span class="badge">Popular</span>
+            <img src="images/mainecoon.jfif" alt="Maine Coon Kitten">
+            <div class="product-body">
+              <h3>Maine Coon Kitten</h3>
+              <p class="desc">Big, fluffy and friendly. A gentle giant for the family.</p>
+              <div class="product-footer">
+                <span class="price">Rs. 65,000</span>
+                <a href="product.html?id=9" class="btn">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DOGS ================= -->
+      <section class="category-block" id="dogs">
+        <div class="category-header">
+          <img src="images/dog.jpg" alt="Dogs">
+          <div>
+            <h2>Dogs</h2>
+            <p>Loyal, playful and full of love. Our puppies come vaccinated and vet-checked.</p>
+          </div>
+        </div>
+
+        <div class="product-grid">
+          <div class="product-card">
+            <span class="badge">Best Seller</span>
+            <img src="images/golden.jfif" alt="Golden Retriever Puppy">
+            <div class="product-body">
+              <h3>Golden Retriever Puppy</h3>
+              <p class="desc">Friendly, gentle and great with kids.</p>
+              <div class="product-footer">
+                <span class="price">Rs. 85,000</span>
+                <a href="product.html?id=4" class="btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <span class="badge">Popular</span>
+            <img src="images/german.jfif" alt="German Shepherd Puppy">
+            <div class="product-body">
+              <h3>German Shepherd Puppy</h3>
+              <p class="desc">Smart, loyal and protective. Ideal family guard dog.</p>
+              <div class="product-footer">
+                <span class="price">Rs. 95,000</span>
+                <a href="product.html?id=5" class="btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img src="images/beagle.jfif" alt="Beagle Puppy" style="object-position: center 55%;">
+            <div class="product-body">
+              <h3>Beagle Puppy</h3>
+              <p class="desc">Curious and cheerful with a great nose for adventure.</p>
+              <div class="product-footer">
+                <span class="price">Rs. 70,000</span>
+                <a href="product.html?id=6" class="btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <span class="badge">New</span>
+            <img src="images/husky.jfif" alt="Siberian Husky Puppy">
+            <div class="product-body">
+              <h3>Siberian Husky Puppy</h3>
+              <p class="desc">Energetic and friendly with beautiful blue eyes.</p>
+              <div class="product-footer">
+                <span class="price">Rs. 90,000</span>
+                <a href="product.html?id=10" class="btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <span class="badge">Popular</span>
+            <img src="images/labrador.png" alt="Labrador Puppy">
+            <div class="product-body">
+              <h3>Labrador Puppy</h3>
+              <p class="desc">Loving, gentle and one of the best family dogs.</p>
+              <div class="product-footer">
+                <span class="price">Rs. 75,000</span>
+                <a href="product.html?id=11" class="btn">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img src="images/pomeranian.jfif" alt="Pomeranian Puppy" style="object-position: center 70%;">
+            <div class="product-body">
+              <h3>Pomeranian Puppy</h3>
+              <p class="desc">Tiny, fluffy and full of personality.</p>
+              <div class="product-footer">
+                <span class="price">Rs. 60,000</span>
+                <a href="product.html?id=12" class="btn">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>PawHaven</h4>
+        <p>Pakistan's friendly online pet shop.</p>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <ul>
+          <li>Phone: +92 300 1234567</li>
+          <li>Email: support@pawhaven.pk</li>
+          <li>Address: Blue Area, Islamabad</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="https://www.facebook.com" target="_blank">Facebook</a></li>
+          <li><a href="https://www.instagram.com" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 PawHaven. All rights reserved.</div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // If the user is not logged in, send them to the login page
+    if (localStorage.getItem("loggedIn") != "yes") {
+      window.location.href = "login.html";
+    }
+
+    // Show only the chosen category
+    function showCategory(category, clickedButton) {
+      let cats = document.getElementById("cats");
+      let dogs = document.getElementById("dogs");
+
+      if (category == "cats") {
+        cats.style.display = "block";
+        dogs.style.display = "none";
+      } else if (category == "dogs") {
+        cats.style.display = "none";
+        dogs.style.display = "block";
+      } else {
+        cats.style.display = "block";
+        dogs.style.display = "block";
+      }
+
+      // Make the clicked button filled, the others outlined
+      let buttons = document.querySelectorAll(".filter-buttons .btn");
+      buttons.forEach(function (btn) {
+        btn.classList.add("btn-outline");
+      });
+      clickedButton.classList.remove("btn-outline");
+    }
+
+    // Logout
+    function logout() {
+      localStorage.setItem("loggedIn", "no");
+      window.location.href = "login.html";
+    }
+    // Paw trail: little paw prints follow the mouse
+    let lastX = 0;
+    let lastY = 0;
+
+    document.addEventListener("mousemove", function (e) {
+      let dx = e.pageX - lastX;
+      let dy = e.pageY - lastY;
+
+      // Only add a new paw after the mouse has moved 45 pixels
+      if (Math.sqrt(dx * dx + dy * dy) < 45) {
+        return;
+      }
+
+      // Turn the paw in the direction the mouse is moving
+      let angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+
+      let paw = document.createElement("span");
+      paw.className = "paw-trail";
+      paw.innerHTML = "🐾";
+      paw.style.left = (e.pageX - 11) + "px";
+      paw.style.top = (e.pageY - 11) + "px";
+      paw.style.setProperty("--angle", angle + "deg");
+      document.body.appendChild(paw);
+
+      // Remove the paw after it fades out
+      setTimeout(function () {
+        paw.remove();
+      }, 1000);
+
+      lastX = e.pageX;
+      lastY = e.pageY;
+    });
+  </script>
+
+</body>
+</html>
