@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | PawHaven</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar container">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="logo">
+        <span class="logo-text">Paw<span>Haven</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="product.html">Product Details</a></li>
+        <li><a href="login.html" class="active">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="auth-page">
+      <div class="auth-wrapper">
+
+        <div class="auth-side">
+          <img src="images/pets.jfif" alt="pet">
+          <h2>Welcome to PawHaven</h2>
+          <p>Find your new best friend today.</p>
+        </div>
+
+        <div class="auth-forms">
+
+          <!-- LOGIN FORM -->
+          <div id="loginBox">
+            <h2>Login</h2>
+            <p class="sub">Please log in to your account.</p>
+
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="loginEmail" placeholder="Enter email">
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="loginPassword" placeholder="Enter password">
+            </div>
+
+            <p class="error-msg" id="loginMsg"></p>
+            <button class="btn" onclick="login()">Login</button>
+            <p class="sub">Don't have an account? <a href="#" onclick="showSignup()">Sign up</a></p>
+          </div>
+
+          <!-- SIGN UP FORM (hidden at start) -->
+          <div id="signupBox" style="display:none;">
+            <h2>Sign Up</h2>
+            <p class="sub">Create a new account.</p>
+
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" id="name" placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="email" placeholder="Enter email">
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="password" placeholder="Min 6 characters">
+            </div>
+            <div class="form-group">
+              <label>Confirm Password</label>
+              <input type="password" id="confirm" placeholder="Repeat password">
+            </div>
+
+            <p class="error-msg" id="signupMsg"></p>
+            <button class="btn" onclick="signup()">Create Account</button>
+            <p class="sub">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>PawHaven</h4>
+        <p>Pakistan's friendly online pet shop.</p>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <ul>
+          <li>Phone: +92 300 1234567</li>
+          <li>Email: support@pawhaven.pk</li>
+          <li>Address: Blue Area, Islamabad</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="https://www.facebook.com" target="_blank">Facebook</a></li>
+          <li><a href="https://www.instagram.com" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 PawHaven. All rights reserved.</div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Show Sign Up form, hide Login form
+    function showSignup() {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("signupBox").style.display = "block";
+    }
+
+    // Show Login form, hide Sign Up form
+    function showLogin() {
+      document.getElementById("signupBox").style.display = "none";
+      document.getElementById("loginBox").style.display = "block";
+    }
+
+    // SIGN UP
+    function signup() {
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let password = document.getElementById("password").value;
+      let confirm = document.getElementById("confirm").value;
+      let msg = document.getElementById("signupMsg");
+
+      if (name == "" || email == "" || password == "" || confirm == "") {
+        msg.innerHTML = "Please fill all fields.";
+      } else if (!email.includes("@")) {
+        msg.innerHTML = "Please enter a valid email.";
+      } else if (password.length < 6) {
+        msg.innerHTML = "Password must be at least 6 characters.";
+      } else if (password != confirm) {
+        msg.innerHTML = "Passwords do not match.";
+      } else {
+        // Save the user in the browser
+        localStorage.setItem("name", name);
+        localStorage.setItem("email", email);
+        localStorage.setItem("password", password);
+        msg.innerHTML = "";
+
+        // Party time! Then open the Login form
+        celebrate();
+        setTimeout(function () {
+          showLogin();
+        }, 2600);
+      }
+    }
+
+    // LOGIN
+    function login() {
+      let email = document.getElementById("loginEmail").value;
+      let password = document.getElementById("loginPassword").value;
+      let msg = document.getElementById("loginMsg");
+
+      if (email == "" || password == "") {
+        msg.innerHTML = "Please enter email and password.";
+      } else if (email == localStorage.getItem("email") && password == localStorage.getItem("password")) {
+        localStorage.setItem("loggedIn", "yes");
+        window.location.href = "index.html";
+      } else {
+        msg.innerHTML = "Wrong email or password.";
+      }
+    }
+
+    // Party popper with flying paws (runs after a successful sign up)
+    function celebrate() {
+      let items = ["🐾", "🐾", "🐾", "🎉", "✨", "💛", "🐶", "🐱"];
+      let screenW = window.innerWidth;
+      let screenH = window.innerHeight;
+
+      // Two party poppers: bottom left and bottom right
+      let poppers = [
+        { x: 40, direction: 1 },
+        { x: screenW - 100, direction: -1 }
+      ];
+
+      poppers.forEach(function (p) {
+        let popper = document.createElement("div");
+        popper.className = "popper";
+        if (p.direction == 1) {
+          popper.innerHTML = "🎉";
+        } else {
+          // flip the right popper so it points to the middle
+          popper.innerHTML = "<span style='display:inline-block; transform:scaleX(-1);'>🎉</span>";
+        }
+        popper.style.left = p.x + "px";
+        document.body.appendChild(popper);
+
+        // 35 pieces fly out of each popper
+        for (let i = 0; i < 35; i++) {
+          let piece = document.createElement("span");
+          piece.className = "paw-piece";
+          piece.innerHTML = items[Math.floor(Math.random() * items.length)];
+          piece.style.left = (p.x + 30) + "px";
+          piece.style.top = (screenH - 80) + "px";
+          piece.style.fontSize = (18 + Math.random() * 24) + "px";
+          piece.style.setProperty("--x", (p.direction * (80 + Math.random() * screenW * 0.5)) + "px");
+          piece.style.setProperty("--y", (-(150 + Math.random() * screenH * 0.7)) + "px");
+          piece.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+          piece.style.animationDelay = (Math.random() * 0.3) + "s";
+          document.body.appendChild(piece);
+
+          setTimeout(function () { piece.remove(); }, 2600);
+        }
+
+        setTimeout(function () { popper.remove(); }, 2600);
+      });
+
+      // Welcome message in the middle
+      let box = document.createElement("div");
+      box.className = "celebrate-msg";
+      box.innerHTML = "<h2>🎉 Welcome to PawHaven! 🎉</h2><p>Your account has been created. Please login now.</p>";
+      document.body.appendChild(box);
+      setTimeout(function () { box.remove(); }, 2600);
+    }
+    // Paw trail: little paw prints follow the mouse
+    let lastX = 0;
+    let lastY = 0;
+
+    document.addEventListener("mousemove", function (e) {
+      let dx = e.pageX - lastX;
+      let dy = e.pageY - lastY;
+
+      // Only add a new paw after the mouse has moved 45 pixels
+      if (Math.sqrt(dx * dx + dy * dy) < 45) {
+        return;
+      }
+
+      // Turn the paw in the direction the mouse is moving
+      let angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+
+      let paw = document.createElement("span");
+      paw.className = "paw-trail";
+      paw.innerHTML = "🐾";
+      paw.style.left = (e.pageX - 11) + "px";
+      paw.style.top = (e.pageY - 11) + "px";
+      paw.style.setProperty("--angle", angle + "deg");
+      document.body.appendChild(paw);
+
+      // Remove the paw after it fades out
+      setTimeout(function () {
+        paw.remove();
+      }, 1000);
+
+      lastX = e.pageX;
+      lastY = e.pageY;
+    });
+  </script>
+
+</body>
+</html>
