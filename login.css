@@ -1,0 +1,157 @@
+/* 
+   login.css - Login / Sign Up page
+  */
+
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 0;
+}
+
+.auth-wrapper {
+  display: flex;
+  width: 90%;
+  max-width: 900px;
+  background-color: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* Left side with picture */
+.auth-side {
+  flex: 1;
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.auth-side img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* Right side with form */
+.auth-forms {
+  flex: 1.2;
+  padding: 40px;
+}
+
+.auth-forms h2 {
+  color: var(--secondary);
+  margin-bottom: 5px;
+}
+
+.sub {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.sub a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid #eadfd7;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+}
+
+.error-msg {
+  color: #e63946;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.auth-forms .btn {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+/* ---------- Sign up celebration (party popper + paws) ---------- */
+.popper {
+  position: fixed;
+  bottom: 20px;
+  font-size: 60px;
+  z-index: 1000;
+  pointer-events: none;
+  animation: pop 0.4s ease-out;
+}
+
+.paw-piece {
+  position: fixed;
+  z-index: 999;
+  pointer-events: none;
+  animation: burst 2s ease-out forwards;
+}
+
+.celebrate-msg {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--white);
+  color: var(--secondary);
+  padding: 30px 45px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  z-index: 1001;
+  animation: zoomIn 0.4s ease-out;
+}
+
+.celebrate-msg h2 {
+  color: var(--primary);
+  font-size: 1.8rem;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+@keyframes burst {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(0.4); opacity: 1; }
+  70%  { opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); opacity: 0; }
+}
+
+@keyframes zoomIn {
+  0%   { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+  .auth-side {
+    display: none;
+  }
+}
