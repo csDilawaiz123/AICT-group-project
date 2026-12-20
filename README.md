@@ -5,9 +5,9 @@
 https://creative-druid-dd087a.netlify.app/login.html
 
 ## Team Contributions (4 Pages)
-- **Dilawaiz (`csDilawaiz123`):** 2 Pages (e.g., Login & Home/Categories)
-- **Ayesha:** 1 Page
-- **Shufa:** 1 Page
+- **Dilawaiz :** 2 Pages (Categories.html and categories.css, product.html and product.css, common.css)
+- **Ayesha:** 1 Page(login.html and login.css)
+- **Shufa:** 1 Page(index.html and home.css)
 
 ## How to Run
 1. Download or clone the repository.
